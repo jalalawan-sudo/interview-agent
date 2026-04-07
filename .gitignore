@@ -1,0 +1,44 @@
+# Environment
+.env
+
+# Resume files in profile/ (keep only the sample)
+profile/*.pdf
+profile/*.docx
+profile/*.txt
+profile/*.md
+!profile/sample_profile.md
+!profile/README.md
+
+# Session logs
+sessions/*.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
