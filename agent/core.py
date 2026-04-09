@@ -36,13 +36,15 @@ class InterviewAgent:
         self.profile = profile
         self._client = anthropic.Anthropic(api_key=api_key)
 
-    def chat(self, messages: list[dict], system: str) -> str:
+    def chat(self, messages: list[dict], system: str, on_chunk=None) -> str:
         """
-        Send a conversation to Claude and stream the response to the terminal.
+        Send a conversation to Claude and stream the response.
 
         Args:
             messages: List of message dicts with 'role' and 'content' keys.
             system: System prompt string.
+            on_chunk: Optional callable(str) called for each streamed chunk.
+                      If None, chunks are printed to the terminal.
 
         Returns:
             Full response text as a string.
@@ -61,9 +63,13 @@ class InterviewAgent:
                 messages=messages,
             ) as stream:
                 for text_chunk in stream.text_stream:
-                    console.print(text_chunk, end="", markup=False, highlight=False)
+                    if on_chunk is not None:
+                        on_chunk(text_chunk)
+                    else:
+                        console.print(text_chunk, end="", markup=False, highlight=False)
                     full_response += text_chunk
-            console.print()  # trailing newline after stream ends
+            if on_chunk is None:
+                console.print()  # trailing newline after stream ends
         except anthropic.AuthenticationError:
             console.print(
                 "\n[bold red]Authentication failed.[/bold red] "
